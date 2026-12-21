@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>St. John's Church of Uganda, Kirinya</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Navigation -->
+  <header class="navbar">
+    <div class="logo">St. John's COU <span>Kirinya</span></div>
+    <nav>
+      <a href="#about">About</a>
+      <a href="#services">Services</a>
+      <a href="#keep-in-christ">Keep in Christ</a>
+      <a href="#prayer">Prayer Wall</a>
+    </nav>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-content">
+      <p class="tagline">Along Kirinya-Bukasa Road • Namirembe Diocese</p>
+      <h1>Welcome Home to St. John's Church of Uganda, Kirinya</h1>
+      <p>
+        A welcoming church family growing in faith, worship, fellowship, and service.
+        Join us every Sunday and all week long as we walk with Christ.
+      </p>
+      <div class="hero-buttons">
+        <a href="#services" class="btn primary">Service Times</a>
+        <a href="#keep-in-christ" class="btn secondary">Daily Faith Challenge</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section id="about" class="section">
+    <h2>About Our Church</h2>
+    <p class="section-intro">
+      Located in Kirinya Parish along Kirinya-Bukasa Road, St. John's Church of Uganda
+      is home to vibrant ministries including Youth, Sunday School, Worship, Outreach,
+      and Mid-Week Fellowships.
+    </p>
+    <div class="cards">
+      <div class="card">
+        <h3>Youth &amp; Young Adults</h3>
+        <p>Energetic worship, real conversations about faith, and English Youth Sunday Services.</p>
+      </div>
+      <div class="card">
+        <h3>Children's Ministry</h3>
+        <p>Fun, safe, Bible-centered Sunday School helping young hearts know Jesus early.</p>
+      </div>
+      <div class="card">
+        <h3>Outreach &amp; Fellowship</h3>
+        <p>Serving our Kirinya community with love, practical care, and mid-week Bible study.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Service Times -->
+  <section id="services" class="section alt-bg">
+    <h2>Join Us This Week</h2>
+    <div class="cards">
+      <div class="card">
+        <h3>Sunday Services</h3>
+        <p><strong>Luganda Service:</strong> 7:00 AM</p>
+        <p><strong>English Service:</strong> 9:00 AM</p>
+      </div>
+      <div class="card">
+        <h3>Mid-Week Fellowship</h3>
+        <p><strong>Every Wednesday:</strong> Pause mid-week for prayer, worship, and encouragement.</p>
+      </div>
+      <div class="card">
+        <h3>Weekly Bible Study</h3>
+        <p><strong>Every Thursday:</strong> Dive deeper into Scripture together as a church family.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Fun Interactive Ways to Keep in Christ -->
+  <section id="keep-in-christ" class="section">
+    <h2>Fun Ways to Keep in Christ</h2>
+    <p class="section-intro">
+      Stay anchored in God's Word all week with our quick interactive tools right here.
+    </p>
+
+    <div class="interactive-grid">
+      <!-- 1. Daily Verse Generator -->
+      <div class="tool-card">
+        <h3>Verse of the Moment</h3>
+        <p id="verse-text" class="verse-display">"Click the button below for an encouraging Scripture."</p>
+        <p id="verse-ref" class="verse-ref"></p>
+        <button id="new-verse-btn" class="btn primary">Get a Verse</button>
+      </div>
+
+      <!-- 2. Weekly Faith Habit Tracker -->
+      <div class="tool-card">
+        <h3>My Weekly Christ Walk</h3>
+        <p class="small-note">Check off each step this week (saved in your browser):</p>
+        <ul class="habit-list" id="habit-list">
+          <li><label><input type="checkbox" data-habit="pray" /> Pray for 5 minutes</label></li>
+          <li><label><input type="checkbox" data-habit="read" /> Read a Bible chapter</label></li>
+          <li><label><input type="checkbox" data-habit="encourage" /> Send someone an encouraging text</label></li>
+          <li><label><input type="checkbox" data-habit="fellowship" /> Attend Sunday or mid-week service</label></li>
+          <li><label><input type="checkbox" data-habit="gratitude" /> Write down 3 things I thank God for</label></li>
+        </ul>
+        <p id="habit-progress" class="progress-text">0 / 5 completed</p>
+        <button id="reset-habits-btn" class="btn outline">Reset Week</button>
+      </div>
+
+      <!-- 3. Fun Bible Mini-Quiz -->
+      <div class="tool-card">
+        <h3>Quick Bible Trivia</h3>
+        <p id="quiz-question" class="quiz-question"></p>
+        <div id="quiz-options" class="quiz-options"></div>
+        <p id="quiz-feedback" class="quiz-feedback"></p>
+        <button id="next-quiz-btn" class="btn primary">Next Question</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Prayer Wall Form (Ready for your Flask backend later) -->
+  <section id="prayer" class="section alt-bg">
+    <h2>Prayer &amp; Praise Form</h2>
+    <p class="section-intro">
+      Need prayer or want to share a testimony? Leave a note below.
+    </p>
+    <form id="prayer-form" class="prayer-form" action="/prayer" method="POST">
+      <input type="text" id="sender-name" name="name" placeholder="Your name (or Anonymous)" />
+      <select id="request-type" name="type">
+        <option value="Prayer Request">Prayer Request</option>
+        <option value="Testimony / Praise">Testimony / Praise</option>
+      </select>
+      <textarea id="prayer-message" name="message" rows="4" placeholder="Write your prayer or praise report..." required></textarea>
+      <button type="submit" class="btn primary">Submit Note</button>
+      <p id="form-status" class="small-note"></p>
+    </form>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <p><strong>St. John's Church of Uganda, Kirinya</strong> • Along Kirinya-Bukasa Road, Kirinya Parish</p>
+    <p>Contact: +256 (0) 756 18 89 78 • info@stjohnschurchkirinya.org</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
