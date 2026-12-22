@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>St. John's Church of Uganda, Kirinya</title>
-  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
 </head>
 <body>
 
@@ -121,13 +121,13 @@
     </div>
   </section>
 
-  <!-- Prayer Wall Form (Ready for your Flask backend later) -->
+  <!-- Prayer Wall Form -->
   <section id="prayer" class="section alt-bg">
     <h2>Prayer &amp; Praise Form</h2>
     <p class="section-intro">
       Need prayer or want to share a testimony? Leave a note below.
     </p>
-    <form id="prayer-form" class="prayer-form" action="/prayer" method="POST">
+    <form id="prayer-form" class="prayer-form" action="{{ url_for('submit_prayer') }}" method="POST">
       <input type="text" id="sender-name" name="name" placeholder="Your name (or Anonymous)" />
       <select id="request-type" name="type">
         <option value="Prayer Request">Prayer Request</option>
@@ -135,8 +135,18 @@
       </select>
       <textarea id="prayer-message" name="message" rows="4" placeholder="Write your prayer or praise report..." required></textarea>
       <button type="submit" class="btn primary">Submit Note</button>
-      <p id="form-status" class="small-note"></p>
     </form>
+
+    {% if notes %}
+      <div class="cards notes-list">
+        {% for note in notes %}
+          <div class="card">
+            <h3>{{ note[2] }} — {{ note[1] }}</h3>
+            <p>{{ note[3] }}</p>
+          </div>
+        {% endfor %}
+      </div>
+    {% endif %}
   </section>
 
   <!-- Footer -->
@@ -145,6 +155,6 @@
     <p>Contact: +256 (0) 756 18 89 78 • info@stjohnschurchkirinya.org</p>
   </footer>
 
-  <script src="script.js"></script>
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
 </body>
 </html>
