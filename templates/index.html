@@ -127,7 +127,16 @@
     <p class="section-intro">
       Need prayer or want to share a testimony? Leave a note below.
     </p>
-    <form id="prayer-form" class="prayer-form" action="{{ url_for('submit_prayer') }}" method="POST">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <div class="flash-messages" role="status" aria-live="polite">
+          {% for category, message in messages %}
+            <div class="alert alert-{{ category }}">{{ message }}</div>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+    <form id="prayer-form" class="prayer-form" action="{{ url_for('submit_prayer') }}" method="POST" onsubmit="event.stopImmediatePropagation()">
       <input type="text" id="sender-name" name="name" placeholder="Your name (or Anonymous)" />
       <select id="request-type" name="type">
         <option value="Prayer Request">Prayer Request</option>
